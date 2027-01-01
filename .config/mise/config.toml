@@ -1,0 +1,23 @@
+[tools]
+"github:Amir-Ahmad/kogen" = "0.4.0"
+cue = "v0.18.1"
+
+[env]
+CUE_REGISTRY = "github.com/amir-ahmad=ghcr.io"
+SOPS_AGE_KEY_FILE = "{{config_root}}/age-key.txt"
+
+[tasks.render]
+description = "Render application resources"
+dir = "{{cwd}}"
+usage = '''
+arg "<cluster>"
+flag "-t --tag <tag>"
+flag "-k --kind-filter <kind>"
+'''
+run = 'kogen build -p kube -t "cluster=$usage_cluster" ${usage_tag:+-t "$usage_tag"} ${usage_kind_filter:+-k "$usage_kind_filter"} .'
+
+[tasks.render-argo]
+description = "Render the Argo CD Application"
+dir = "{{cwd}}"
+usage = 'arg "<cluster>"'
+run = 'kogen build -p argoapp -t "cluster=$usage_cluster" .'

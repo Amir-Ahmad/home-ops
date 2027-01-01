@@ -1,0 +1,10 @@
+[tools]
+gh = "2.108.0"
+kubectl = "1.38.0"
+pi = "1.12.0"
+jq = "1.8.2"
+s5cmd = "2.3.0"
+# crane
+"aqua:google/go-containerregistry" = "0.22.1"
+"gitlab:gitlab-org/cli" = "1.141.0"
+"github:1broseidon/ketch" = "0.22.1"
